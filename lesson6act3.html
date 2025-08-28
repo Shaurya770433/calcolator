@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Calculator</title>
+        <style>
+
+           body {
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            background-color: wheat;
+            margin-top: 45px;
+           }
+
+           .hello{
+              
+            border: 2px solid black;
+            padding: 30px;
+            border-radius: 30px;
+            background-color: gray;
+
+           }
+
+           button {
+            width: 40px;
+            height: 40px;
+            font-size: 15px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: center ;
+
+           }
+
+           .number {
+            background-color: orange;
+            color: white;
+           }
+
+           .sign {
+              background-color: orange;
+            color: white;
+           }
+
+           .ac {
+            background-color: orange;
+            color: white;
+           }
+
+           .clear {
+            background-color: greenyellow;
+            color: white;
+            width: 50px;
+           }
+
+           #result{
+             color: black;
+           }
+
+        </style>
+    </head>
+    <body>
+        
+        <div class="Calculator">
+            <input type="text" id="result" disabled><br>
+            <button class="number" onclick="valuess('1')">1</button>
+            <button class="number" onclick="valuess('2')">2</button>
+            <button class="number" onclick="valuess('3')">3</button>
+            <button class="sign" onclick="valuess('*')">*</button>
+            <br>
+            <button class="number" onclick="valuess('4')">4</button>
+            <button class="number" onclick="valuess('5')">5</button>
+            <button class="number" onclick="valuess('6')">6</button>
+            <button class="sign" onclick="valuess('/')">/</button>
+            <br>
+            <button class="number" onclick="valuess('7')">7</button>
+            <button class="number" onclick="valuess('8')">8</button>
+            <button class="number" onclick="valuess('9')">9</button>
+            <button class="sign" onclick="valuess('+')">+</button>
+            <br>
+             <button class="number" onclick="valuess('.')">.</button>
+            <button class="number" onclick="valuess('0')">0</button>
+            <button class="ac" onclick="calculate()">=</button>
+            <button class="sign" onclick="valuess('-')">-</button>
+            <br>
+            <button class="clear" onclick="clearDisplay()">AC</button>
+             
+        </div>
+
+        <script>
+          
+          function valuess(value){
+            document.getElementById("result").value += value;
+          }
+
+          function clearDisplay(){
+            document.getElementById("result").value = "";
+          }
+
+          function calculate(){
+            try {
+                document.getElementById("result").value = eval(document.getElementById("result").value);
+            } catch {
+                document.getElementById("result").value = "Error";
+            }
+          }
+
+        </script>
+
+    </body>
+</html>
